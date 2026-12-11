@@ -2093,6 +2093,13 @@ countIO.observe(countEl);
   if (!form) return;
   const status = document.getElementById('cfStatus');
   const send = document.getElementById('cfSend');
+  /* The mailer is a Vercel function, so only the Vercel host has /api. The
+     legacy GitHub Pages copy is static and would 404, so it posts across to
+     the canonical host instead. Trailing slash on purpose: vercel.json adds
+     one with a redirect, and a CORS preflight cannot follow a redirect. */
+  const CONTACT_URL = location.hostname === 'w1llim.github.io'
+    ? 'https://portfolio.willim.tech/api/contact/'
+    : '/api/contact/';
 
   function say(msg, state) {
     status.textContent = msg;
@@ -2114,7 +2121,7 @@ countIO.observe(countEl);
     send.disabled = true;
     say('transmitting...');
     try {
-      const r = await fetch('/api/contact', {
+      const r = await fetch(CONTACT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
