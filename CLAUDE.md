@@ -12,7 +12,7 @@ file; that was a GitHub Pages mechanism this repo no longer uses). It may
 still also resolve at the legacy project-site URL
 `https://w1llim.github.io/portfolio/` if GitHub Pages remains enabled on the
 repo, but `portfolio.willim.tech` is the canonical host. It is a Year 12 /
-HSC 2026 portfolio: cadets, white crane kung fu, coursework, and a
+HSC 2026 portfolio: cadets, white crane kung fu, projects, and a
 cybersecurity-themed interactive "Ops Lab".
 
 There is **no build step, no bundler, no package manager, and no dependencies.**
@@ -29,7 +29,7 @@ dependency here.
 
 | URL       | File               | Contents                                       |
 | --------- | ------------------ | ---------------------------------------------- |
-| `/`       | `index.html`       | hero, mission, coursework, command, kung fu, major works, projects, timeline, toolkit, contact + docked terminal |
+| `/`       | `index.html`       | hero, mission, command, kung fu, major works, projects, timeline, toolkit, contact + docked terminal |
 | `/ops/`   | `ops/index.html`   | Ops Lab — 5 stages of interactive security tools |
 | `/blog/`  | `blog/index.html`  | field notes (currently placeholder post cards)  |
 | —         | `404.html`         | 404 handler (served by Vercel's static routing), standalone styles |

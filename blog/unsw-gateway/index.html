@@ -276,7 +276,6 @@ footer{border-top:1px solid var(--moss);padding:38px 0 44px;margin-top:clamp(40p
     <a class="mark" href="../../"><span class="bracket">[</span>W.LAM<span class="bracket">]</span></a>
     <nav class="links mono" id="navLinks">
       <a href="../../#mission">Mission</a>
-      <a href="../../#coursework">Coursework</a>
       <a href="../../#command">Command</a>
       <a href="../../#kungfu">Kung Fu</a>
       <a href="../../#majorworks">Major Works</a>
@@ -437,7 +436,7 @@ const SHELL = {
     'status: monitored — messages route straight to my inbox',
   ],
   ls: [
-    'mission  coursework  command  kungfu  majorworks  projects  timeline  toolkit  ops-lab/  blog  contact',
+    'mission  command  kungfu  majorworks  projects  timeline  toolkit  ops-lab/  blog  contact',
     'sections live on the home page — cd <name> jumps there. cd ~ or cd .. returns home.',
   ],
   'ls ops-lab': ['observe  extract  decode  crypto  synthesize', "cd ops-lab/<stage> to jump to one, e.g. cd ops-lab/decode"],
@@ -445,7 +444,7 @@ const SHELL = {
 SHELL['ls ops-lab/'] = SHELL['ls ops-lab'];
 const STAGES = { observe: 'stage-observe', extract: 'stage-extract', decode: 'stage-decode', crypto: 'stage-crypto', synthesize: 'stage-synthesize' };
 const SECTION_PAGES = {
-  mission: '../../#mission', coursework: '../../#coursework',
+  mission: '../../#mission',
   command: '../../#command', cadets: '../../#command', kungfu: '../../#kungfu',
   majorworks: '../../#majorworks', 'major-works': '../../#majorworks',
   projects: '../../#projects', timeline: '../../#timeline',
@@ -463,7 +462,7 @@ const FASTFETCH = [
   ['Host: HAHSACU — Australian Army Cadets', ''],
   ['Kernel: CUO 6.2026 (Company Commander)', ''],
   ['Uptime: 6 yrs (2021 → present)', ''],
-  ['Packages: 6 (HSC modules), 7 (projects), 2 (majorworks)', ''],
+  ['Packages: 8 (projects), 2 (majorworks)', ''],
   ['Shell: pak-hok-pai — white crane (2020~)', ''],
   ['CPU: Cybersecurity Mgmt + Security Eng (dual major)', ''],
   ['Target: UNSW BIS/BCompSc — ETA 2027', ''],
@@ -472,6 +471,7 @@ const FASTFETCH = [
   ['███████████████████', 'ok'],
 ];
 const PROJECTS = [
+  { title: 'Twilight Relay', tag: 'live charity leaderboard — Supabase', desc: 'Live points leaderboard for the Twilight Relay — a five-hour Hurlstone fundraiser for the Legacy Foundation. Teams register themselves, organisers tap once per lap trackside, and the board keeps moving even when the wifi drops. Admin and scorer roles, an audit trail and per-team hubs.' },
   { title: 'Math Quest', tag: 'CLI arithmetic quiz (Python)', desc: 'Command-line arithmetic quiz game — a lives/streak system, a boss fight with harder expressions, a one-time calculator power-up earned by a 5-streak, and scores persisted to a stats file between runs.' },
   { title: 'Enterprise Network & Threat Model', tag: 'Packet Tracer', desc: 'A four-department LAN built and secured in Cisco Packet Tracer — WPA2, port security, MAC locking — paired with a full threat analysis, 5x5 risk matrix and mitigation plan.' },
   { title: 'Guru Driving School', tag: 'UX prototype, Adobe XD', desc: 'High-fidelity website prototype built in Adobe XD for a fictional driving school — wireframed and click-tested end to end, with an accessibility/privacy analysis and a full testing & evaluation pass.' },

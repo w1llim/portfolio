@@ -369,31 +369,6 @@ section{padding:clamp(80px,10vw,150px) 0;position:relative}
 .sec-head h2 .hash{color:var(--phos);margin-right:6px}
 .sec-head .count{font-family:var(--mono);font-size:12.5px;color:var(--phos);letter-spacing:.12em;text-transform:uppercase}
 
-/* ---------- coursework ---------- */
-.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.mod{
-  border:1px solid var(--line);background:var(--bark-2);padding:26px 24px 24px;
-  position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;
-}
-.mod::before{
-  content:"";position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--phos),transparent 70%);
-  transform:scaleX(0);transform-origin:left;transition:transform .4s ease;
-}
-.mod:hover{border-color:rgba(var(--phos-rgb),.45);transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.45)}
-.mod:hover::before{transform:scaleX(1)}
-.mod .code{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--phos);display:flex;justify-content:space-between;text-transform:uppercase}
-.mod .code .cls{color:var(--kraft-dim)}
-.mod h3{font-family:var(--disp);font-weight:600;font-size:21px;margin:12px 0 8px;color:var(--kraft)}
-.mod p{font-size:14.5px;color:var(--kraft-dim);min-height:66px}
-.loadbar{margin-top:18px}
-.loadbar .lab{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--kraft-dim);margin-bottom:6px;text-transform:uppercase}
-.loadbar .rail{height:5px;background:rgba(var(--kraft-rgb),.12);position:relative;overflow:hidden}
-.loadbar .fill{position:absolute;inset:0;right:auto;width:0;background:linear-gradient(90deg,var(--moss),var(--phos));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.mod.in .fill{width:var(--w)}
-@media(max-width:960px){.mod-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.mod-grid{grid-template-columns:1fr}.mod p{min-height:0}}
-
 /* ---------- command (cadets) ---------- */
 .command{background:linear-gradient(180deg,var(--bark) 0%,var(--bark-olive) 50%,var(--bark) 100%)}
 .command::before{
@@ -768,7 +743,6 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
-  .mod .fill{width:var(--w)!important}
   .stamp{opacity:.85;transform:rotate(-7deg)}
   .rank-badge .chevrons svg{opacity:1;transform:none}
   html{scroll-behavior:auto}
@@ -788,7 +762,6 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
     <a class="mark" href="#top"><span class="bracket">[</span>W.LAM<span class="bracket">]</span></a>
     <nav class="links mono" id="navLinks">
       <a href="#mission">Mission</a>
-      <a href="#coursework">Coursework</a>
       <a href="#command">Command</a>
       <a href="#kungfu">Kung Fu</a>
       <a href="#majorworks">Major Works</a>
@@ -937,55 +910,6 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
           <div style="border-color:rgba(36,28,18,.3)"><dt style="color:#4A3F2C">Security governance, risk &amp; compliance</dt><dd style="color:#33512F">// Interest</dd></div>
           <div style="border-color:rgba(36,28,18,.3)"><dt style="color:#4A3F2C">Incident response &amp; security operations</dt><dd style="color:#33512F">// Interest</dd></div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= COURSEWORK ================= -->
-<section id="coursework">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 data-scramble-scroll><span class="hash">#</span>Coursework</h2>
-      <span class="count">06 modules loaded / NSW HSC</span>
-    </div>
-
-    <div class="mod-grid">
-      <div class="mod reveal" style="--w:78%">
-        <div class="code"><span>ENG-ADV</span><span class="cls">Humanities</span></div>
-        <h3>English Advanced</h3>
-        <p>Critical analysis, argument construction and clear written communication — the social engineering of ideas.</p>
-        <div class="loadbar"><div class="lab"><span>Module progress</span><span>78%</span></div><div class="rail"><div class="fill"></div></div></div>
-      </div>
-      <div class="mod reveal d1" style="--w:82%">
-        <div class="code"><span>MTH-ADV</span><span class="cls">STEM</span></div>
-        <h3>Maths Advanced</h3>
-        <p>Calculus, functions and statistical analysis. The core logic layer everything else compiles against.</p>
-        <div class="loadbar"><div class="lab"><span>Module progress</span><span>82%</span></div><div class="rail"><div class="fill"></div></div></div>
-      </div>
-      <div class="mod reveal d2" style="--w:74%">
-        <div class="code"><span>MTH-EX1</span><span class="cls">STEM</span></div>
-        <h3>Maths Extension 1</h3>
-        <p>Proof, combinatorics, vectors and harder calculus — the mathematics that underpins modern cryptography.</p>
-        <div class="loadbar"><div class="lab"><span>Module progress</span><span>74%</span></div><div class="rail"><div class="fill"></div></div></div>
-      </div>
-      <div class="mod reveal d3" style="--w:76%">
-        <div class="code"><span>PHY-12</span><span class="cls">STEM</span></div>
-        <h3>Physics</h3>
-        <p>Mechanics, electromagnetism and the nature of light. First-principles thinking about how systems actually behave.</p>
-        <div class="loadbar"><div class="lab"><span>Module progress</span><span>76%</span></div><div class="rail"><div class="fill"></div></div></div>
-      </div>
-      <div class="mod reveal d4" style="--w:88%">
-        <div class="code"><span>SFT-ENG</span><span class="cls">Computing</span></div>
-        <h3>Software Engineering</h3>
-        <p>Programming fundamentals, secure development practices and the mechatronics of building real software.</p>
-        <div class="loadbar"><div class="lab"><span>Module progress</span><span>88%</span></div><div class="rail"><div class="fill"></div></div></div>
-      </div>
-      <div class="mod reveal d5" style="--w:84%">
-        <div class="code"><span>ENT-CMP</span><span class="cls">Computing</span></div>
-        <h3>Enterprise Computing</h3>
-        <p>Data systems, networks and how organisations run on information — and what happens when that breaks.</p>
-        <div class="loadbar"><div class="lab"><span>Module progress</span><span>84%</span></div><div class="rail"><div class="fill"></div></div></div>
       </div>
     </div>
   </div>
@@ -1176,20 +1100,28 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
   <div class="wrap">
     <div class="sec-head reveal">
       <h2 data-scramble-scroll><span class="hash">#</span>Projects</h2>
-      <span class="count">Deployments · SFT-ENG / ENT-CMP</span>
+      <span class="count">Deployments · live + HSC</span>
     </div>
 
     <div class="proj-grid">
       <div class="proj-card live reveal" data-proj="1">
         <div class="proj-head"><span>PRJ-01</span><span class="proj-status live">DEPLOYED</span></div>
+        <h3 class="proj-title">Twilight Relay</h3>
+        <div class="proj-meta mono">Hurlstone fundraiser · 16 Sep 2026</div>
+        <p class="proj-desc">Live points leaderboard for the Twilight Relay &mdash; a five-hour Hurlstone fundraiser for the Legacy Foundation. Teams register themselves, organisers tap once per lap trackside, and the board keeps moving even when the wifi drops. Admin and scorer roles, an audit trail and per-team hubs.</p>
+        <div class="proj-tags mono"><span>Supabase</span><span>Vanilla JS</span><span>ES Modules</span><span>Vercel</span></div>
+        <a class="mono proj-link" style="margin-top:10px" href="https://twilight.willim.tech/" target="_blank" rel="noopener">Launch site ↗</a>
+      </div>
+      <div class="proj-card live reveal d1" data-proj="2">
+        <div class="proj-head"><span>PRJ-02</span><span class="proj-status live">DEPLOYED</span></div>
         <h3 class="proj-title">Math Quest</h3>
         <div class="proj-meta mono">SFT-ENG · Year 11 · 10 Apr 2025</div>
         <p class="proj-desc">Command-line arithmetic quiz game — a lives/streak system, a boss fight with harder expressions, a one-time calculator power-up earned by a 5-streak, and scores persisted to a stats file between runs.</p>
         <div class="proj-tags mono"><span>Python</span><span>CLI</span><span>File I/O</span></div>
         <a class="proj-foot mono proj-link" href="https://github.com/w1llim/portfolio/tree/main/projects/software-engineering/year-11/task-1" target="_blank" rel="noopener">View source ↗</a>
       </div>
-      <div class="proj-card live reveal d1" data-proj="2">
-        <div class="proj-head"><span>PRJ-02</span><span class="proj-status live">DEPLOYED</span></div>
+      <div class="proj-card live reveal d2" data-proj="3">
+        <div class="proj-head"><span>PRJ-03</span><span class="proj-status live">DEPLOYED</span></div>
         <h3 class="proj-title">Enterprise Network &amp; Threat Model</h3>
         <div class="proj-meta mono">ENT-CMP · Year 11 · 28 Apr 2025</div>
         <p class="proj-desc">A four-department LAN built and secured in Cisco Packet Tracer — WPA2, port security, MAC locking — paired with a full threat analysis, 5×5 risk matrix and mitigation plan covering technical, human and organisational risk.</p>
@@ -1202,8 +1134,8 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         </div>
         <div class="proj-video"></div>
       </div>
-      <div class="proj-card live reveal d2" data-proj="3">
-        <div class="proj-head"><span>PRJ-03</span><span class="proj-status live">DEPLOYED</span></div>
+      <div class="proj-card live reveal" data-proj="4">
+        <div class="proj-head"><span>PRJ-04</span><span class="proj-status live">DEPLOYED</span></div>
         <h3 class="proj-title">Guru Driving School</h3>
         <div class="proj-meta mono">ENT-CMP · Year 11 · 9 May 2025</div>
         <p class="proj-desc">High-fidelity website prototype built in Adobe XD for a fictional driving school — wireframed and click-tested end to end, with an accessibility/privacy analysis and a full testing &amp; evaluation pass against the original design brief.</p>
@@ -1216,8 +1148,8 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         </div>
         <div class="proj-video"></div>
       </div>
-      <div class="proj-card live reveal" data-proj="4">
-        <div class="proj-head"><span>PRJ-04</span><span class="proj-status live">DEPLOYED</span></div>
+      <div class="proj-card live reveal d1" data-proj="5">
+        <div class="proj-head"><span>PRJ-05</span><span class="proj-status live">DEPLOYED</span></div>
         <h3 class="proj-title">Smart Garage</h3>
         <div class="proj-meta mono">SFT-ENG · Year 11 · 3 Jul 2025</div>
         <p class="proj-desc">Two micro:bits over radio: a remote sends enter/leave commands, the garage unit drives a servo door and neopixel lights, and an ultrasonic sensor beeps the car to a stop. Manual mode via a rotary-sensor knob as a fallback.</p>
@@ -1230,16 +1162,16 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         </div>
         <div class="proj-video"></div>
       </div>
-      <div class="proj-card live reveal d1" data-proj="5">
-        <div class="proj-head"><span>PRJ-05</span><span class="proj-status live">DEPLOYED</span></div>
+      <div class="proj-card live reveal d2" data-proj="6">
+        <div class="proj-head"><span>PRJ-06</span><span class="proj-status live">DEPLOYED</span></div>
         <h3 class="proj-title">Case Study: 2022 Optus Data Breach</h3>
         <div class="proj-meta mono">SFT-ENG · Year 12 · 12 Dec 2025</div>
         <p class="proj-desc">Written analysis of the Optus breach — an unauthenticated public API and an IDOR vulnerability that exposed 9.8M customer records. Breaks down which CIA-triad principles failed, the fallout, and recommendations mapped back to secure coding practice.</p>
         <div class="proj-tags mono"><span>Cybersecurity</span><span>Case Study</span><span>Secure Coding</span></div>
         <a class="mono proj-link" style="margin-top:10px" href="https://github.com/w1llim/portfolio/tree/main/projects/software-engineering/year-12/task-1" target="_blank" rel="noopener">View source ↗</a>
       </div>
-      <div class="proj-card live reveal d2" data-proj="6">
-        <div class="proj-head"><span>PRJ-06</span><span class="proj-status live">DEPLOYED</span></div>
+      <div class="proj-card live reveal" data-proj="7">
+        <div class="proj-head"><span>PRJ-07</span><span class="proj-status live">DEPLOYED</span></div>
         <h3 class="proj-title">E-Commerce Data Dashboard</h3>
         <div class="proj-meta mono">ENT-CMP · Year 12 · 31 Mar 2026</div>
         <p class="proj-desc">A ~500,000-row e-commerce dataset normalised to 3NF across a five-table Access schema, live-linked into an Excel dashboard — revenue targets, regional comparisons, top/bottom products and a what-if analysis tool.</p>
@@ -1252,8 +1184,8 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         </div>
         <div class="proj-video"></div>
       </div>
-      <div class="proj-card live reveal" data-proj="7">
-        <div class="proj-head"><span>PRJ-07</span><span class="proj-status live">DEPLOYED</span></div>
+      <div class="proj-card live reveal d1" data-proj="8">
+        <div class="proj-head"><span>PRJ-08</span><span class="proj-status live">DEPLOYED</span></div>
         <h3 class="proj-title">LearnerHours</h3>
         <div class="proj-meta mono">SFT-ENG · Year 12 · 1 Apr 2026</div>
         <p class="proj-desc">An installable, offline-capable PWA for logging L-plate driving hours — full session CRUD, SHA-256 hashed local login, DOMPurify XSS sanitisation, and a service worker caching the app shell for offline use. No backend — everything stays on-device.</p>
@@ -1264,7 +1196,7 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         </div>
       </div>
     </div>
-    <p class="proj-note mono reveal d3">// more deployments incoming as further coursework is declassified</p>
+    <p class="proj-note mono reveal d3">// more deployments incoming</p>
   </div>
 </section>
 
@@ -1644,7 +1576,7 @@ const SHELL = {
     'status: monitored — messages route straight to my inbox',
   ],
   ls: [
-    'top  mission  coursework  command  kungfu  majorworks  projects  timeline  toolkit  ops-lab/  blog  contact',
+    'top  mission  command  kungfu  majorworks  projects  timeline  toolkit  ops-lab/  blog  contact',
     "ls ops-lab to list the lab's stages",
   ],
   'ls ops-lab': ['observe  extract  decode  crypto  synthesize', "cd ops-lab/<stage> to jump to one, e.g. cd ops-lab/decode"],
@@ -1663,7 +1595,7 @@ const FASTFETCH = [
   ['Host: HAHSACU — Australian Army Cadets', ''],
   ['Kernel: CUO 6.2026 (Company Commander)', ''],
   ['Uptime: 6 yrs (2021 → present)', ''],
-  ['Packages: 6 (HSC modules), 8 (projects), 2 (majorworks)', ''],
+  ['Packages: 8 (projects), 2 (majorworks)', ''],
   ['Shell: pak-hok-pai — white crane (2020~)', ''],
   ['CPU: Cybersecurity Mgmt + Security Eng (dual major)', ''],
   ['Target: UNSW BIS/BCompSc — ETA 2027', ''],
@@ -1674,7 +1606,6 @@ const FASTFETCH = [
 const SECTIONS = {
   top: 'top', home: 'top', '~': 'top', '/': 'top',
   mission: 'mission',
-  coursework: 'coursework',
   command: 'command', cadets: 'command',
   kungfu: 'kungfu',
   majorworks: 'majorworks', 'major-works': 'majorworks',
@@ -1684,6 +1615,7 @@ const SECTIONS = {
   contact: 'contact',
 };
 const PROJECTS = [
+  { title: 'Twilight Relay', tag: 'live charity leaderboard — Supabase', desc: 'Live points leaderboard for the Twilight Relay — a five-hour Hurlstone fundraiser for the Legacy Foundation. Teams register themselves, organisers tap once per lap trackside, and the board keeps moving even when the wifi drops. Admin and scorer roles, an audit trail and per-team hubs.' },
   { title: 'Math Quest', tag: 'CLI arithmetic quiz (Python)', desc: 'Command-line arithmetic quiz game — a lives/streak system, a boss fight with harder expressions, a one-time calculator power-up earned by a 5-streak, and scores persisted to a stats file between runs.' },
   { title: 'Enterprise Network & Threat Model', tag: 'Packet Tracer', desc: 'A four-department LAN built and secured in Cisco Packet Tracer — WPA2, port security, MAC locking — paired with a full threat analysis, 5x5 risk matrix and mitigation plan.' },
   { title: 'Guru Driving School', tag: 'UX prototype, Adobe XD', desc: 'High-fidelity website prototype built in Adobe XD for a fictional driving school — wireframed and click-tested end to end, with an accessibility/privacy analysis and a full testing & evaluation pass.' },
@@ -1854,7 +1786,7 @@ const io = new IntersectionObserver(entries => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   });
 }, { threshold: 0.15 });
-document.querySelectorAll('.reveal, .mod, #stamp, #rankBadge').forEach(el => io.observe(el));
+document.querySelectorAll('.reveal, #stamp, #rankBadge').forEach(el => io.observe(el));
 
 /* ================= cadet counter ================= */
 const countEl = document.getElementById('cadetCount');
@@ -1981,7 +1913,7 @@ countIO.observe(countEl);
 })();
 
 /* ================= slipspace jump ================= */
-/* Scroll-scrubbed warp tunnel between the hero and coursework: a starfield
+/* Scroll-scrubbed warp tunnel between the hero and mission: a starfield
    whose streaks stretch and accelerate the deeper you scroll into the
    section, a rising core glow, a flash at the jump moment, and the
    "ARE YOU READY?" callout decrypting in via scramble(). Reduced motion
