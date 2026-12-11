@@ -625,6 +625,22 @@ section{padding:clamp(80px,10vw,150px) 0;position:relative}
 .tool-row p{color:var(--kraft-dim);font-size:15px;max-width:56ch}
 @media(max-width:760px){.tool-row{grid-template-columns:70px 1fr}.tool-row p{grid-column:2}}
 
+/* ---------- resume ---------- */
+/* empty slot for now: the record goes into .cv-body and the PDF into
+   assets/, then .cv-pending comes out and the download link goes live */
+.cv-panel{
+  border:1px solid var(--line);background:rgba(var(--deep-rgb),.45);
+  padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+}
+.cv-pending .cv-line{font-family:var(--mono);font-size:13px;color:var(--phos);letter-spacing:.06em}
+.cv-pending .cv-line .caret{animation:cvBlink 1.1s steps(1) infinite}
+@keyframes cvBlink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cv-pending .cv-line .caret{animation:none}}
+.cv-pending p{margin-top:12px;color:var(--kraft-dim);font-size:15px;max-width:56ch}
+.cv-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+@media(max-width:760px){.cv-panel{grid-template-columns:1fr}}
+
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--moss);padding:clamp(80px,10vw,140px) 0 44px;position:relative;overflow:hidden}
 footer::before{
@@ -768,6 +784,7 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
       <a href="#projects">Projects</a>
       <a href="#timeline">Timeline</a>
       <a href="#toolkit">Toolkit</a>
+      <a href="#resume">Resume</a>
       <a href="ops/">Ops Lab &#8599;</a>
       <a href="blog/">Blog &#8599;</a>
       <a href="#contact">Contact</a>
@@ -1337,6 +1354,26 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
   </div>
 </section>
 
+<!-- ================= RESUME ================= -->
+<section id="resume">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="hash">#</span>Resume</h2>
+      <span class="count">Service record · Upload pending</span>
+    </div>
+    <div class="cv-panel cv-pending reveal">
+      <div>
+        <div class="cv-line">&gt; cat resume.pdf — awaiting upload<span class="caret">_</span></div>
+        <p>A full resume is on its way. Until then, the sections above cover the work, and the channel below is the quickest way to ask for a copy.</p>
+      </div>
+      <div class="cv-actions">
+        <span class="btn" role="link" aria-disabled="true">PDF — coming soon</span>
+        <a class="btn ghost" href="#contact">Request a copy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FOOTER ================= -->
 <footer id="contact">
   <div class="wrap">
@@ -1532,7 +1569,7 @@ const SHELL = {
     'status: monitored — messages route straight to my inbox',
   ],
   ls: [
-    'top  mission  command  kungfu  majorworks  projects  timeline  toolkit  ops-lab/  blog  contact',
+    'top  mission  command  kungfu  majorworks  projects  timeline  toolkit  resume  ops-lab/  blog  contact',
     "ls ops-lab to list the lab's stages",
   ],
   'ls ops-lab': ['observe  extract  decode  crypto  synthesize', "cd ops-lab/<stage> to jump to one, e.g. cd ops-lab/decode"],
@@ -1568,6 +1605,7 @@ const SECTIONS = {
   projects: 'projects',
   timeline: 'timeline',
   toolkit: 'toolkit',
+  resume: 'resume', cv: 'resume',
   contact: 'contact',
 };
 const PROJECTS = [
