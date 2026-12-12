@@ -622,6 +622,51 @@ section{padding:clamp(80px,10vw,150px) 0;position:relative}
   .proj-board{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){.pb-track i{transform:none}}
+
+/* expand into a larger tile: card head button + click anywhere that isn't a link */
+.proj-card{cursor:pointer}
+.proj-head{align-items:center;gap:8px 10px;flex-wrap:wrap}
+.proj-head > span:first-child{flex:1}
+.proj-open{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--kraft-dim);background:none;border:1px solid var(--line);padding:3px 8px;cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.proj-card:hover .proj-open,.proj-open:focus-visible{color:var(--phos);border-color:rgba(var(--phos-rgb),.45)}
+.proj-dialog{
+  margin:auto;width:min(900px,94vw);max-height:88vh;overflow:auto;color:var(--kraft);
+  border:1px solid rgba(var(--phos-rgb),.35);padding:clamp(24px,4vw,46px);
+  background:linear-gradient(180deg,rgba(var(--phos-rgb),.05),rgba(var(--deep-rgb),.97) 30%),var(--bark);
+  box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(var(--phos-rgb),.08);overscroll-behavior:contain;
+}
+.proj-dialog::backdrop{background:rgba(var(--deep-rgb),.78);backdrop-filter:blur(4px)}
+.proj-dialog .corner{position:absolute;width:16px;height:16px;border:2px solid var(--phos)}
+.proj-dialog .corner.tl{top:0;left:0;border-right:0;border-bottom:0}
+.proj-dialog .corner.tr{top:0;right:0;border-left:0;border-bottom:0}
+.proj-dialog .corner.bl{bottom:0;left:0;border-right:0;border-top:0}
+.proj-dialog .corner.br{bottom:0;right:0;border-left:0;border-top:0}
+.pd-top{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:11px;letter-spacing:.16em;color:var(--kraft-dim)}
+.pd-id .proj-status{margin-left:12px}
+.pd-close{background:none;border:1px solid var(--line);color:var(--kraft-dim);font-size:10.5px;letter-spacing:.14em;padding:5px 10px;cursor:pointer;transition:color .2s,border-color .2s}
+.pd-close:hover,.pd-close:focus-visible{color:var(--phos);border-color:var(--phos)}
+.pd-title{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.05;margin-top:18px}
+.pd-meta{font-size:11px;letter-spacing:.14em;color:var(--phos);text-transform:uppercase;margin-top:10px}
+.pd-desc{margin-top:16px;font-size:15.5px;color:var(--kraft-dim);line-height:1.65;max-width:72ch}
+.pm-body{display:grid;grid-template-columns:1.3fr .9fr;gap:clamp(26px,4vw,52px);margin-top:28px;align-items:start}
+.pm-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--phos);margin-top:22px}
+.pm-col h4:first-child{margin-top:0}
+.pm-col p,.pm-col li{color:var(--kraft-dim);font-size:14.5px;line-height:1.7}
+.pm-col p{margin-top:8px}
+.pm-col ul{margin-top:8px;list-style:none;padding:0}
+.pm-col li{padding-left:16px;position:relative}
+.pm-col li::before{content:"›";position:absolute;left:0;color:var(--phos)}
+.pm-meta .svc-record{margin-top:0}
+.pd-tags{margin-top:26px}
+.pd-links{flex-direction:row;flex-wrap:wrap}
+.pd-links .chev{transition:transform .25s}
+.pd-links [aria-expanded="true"] .chev{transform:rotate(180deg)}
+html.pd-lock{overflow:hidden}
+@media(max-width:720px){.pm-body{grid-template-columns:1fr}.pd-links{flex-direction:column}}
 .redact{
   height:12px;margin:3px 0;
   background:repeating-linear-gradient(45deg,rgba(var(--kraft-rgb),.16) 0 6px,rgba(var(--kraft-rgb),.05) 6px 12px);
@@ -1191,7 +1236,7 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
             <div><dt>Submitted</dt><dd class="hl">24 Jul 2026</dd></div>
           </dl>
           <div class="mw-links">
-            <a class="btn" href="https://at3-eportfolio-8e30f9.gitlab.io" target="_blank" rel="noopener">Launch site ↗</a>
+            <a class="btn" href="https://digitalu.willim.tech/" target="_blank" rel="noopener">Launch site ↗</a>
             <button type="button" class="btn ghost proj-video-toggle" data-video="j5KyQxNFioY" aria-expanded="false">Watch demo <span class="chev">▾</span></button>
             <a class="btn ghost" href="https://github.com/w1llim/portfolio/tree/main/projects/software-engineering/year-12/task-3" target="_blank" rel="noopener">View source ↗</a>
           </div>
@@ -1212,7 +1257,10 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
 
     <div class="proj-grid">
       <div class="proj-card live feature reveal" data-proj="1">
-        <div class="proj-head"><span>PRJ-01 <span class="proj-feat">· FEATURED</span></span><span class="proj-status live">DEPLOYED</span></div>
+        <template class="proj-more">
+          <div class="pm-body"><div class="pm-col"><h4>The event</h4><p>The Twilight Relay is a five-hour Hurlstone fundraiser for the Legacy Foundation. Teams run laps through the evening, and the board shows who is ahead the whole way through.</p><h4>How scoring works</h4><p>Organisers tap once per lap trackside. A lap is worth more the harder it is:</p><ul><li>Walking or running: 1 point</li><li>Webbing: 2 points</li><li>Full kit: 3 points</li></ul><h4>Built for the field</h4><p>Teams register themselves and get their own hub link and password. Admin and scorer roles keep scoring in the right hands, every change lands in an audit trail, and the board keeps moving even when the wifi drops.</p></div><div class="pm-col pm-meta"><dl class="svc-record"><div><dt>System</dt><dd class="hl">Live web app</dd></div><div><dt>Stack</dt><dd>Vanilla JS · Supabase</dd></div><div><dt>Hosting</dt><dd>Vercel</dd></div><div><dt>Event</dt><dd class="hl">16 Sep 2026</dd></div><div><dt>Source</dt><dd>Private</dd></div></dl></div></div>
+        </template>
+        <div class="proj-head"><span>PRJ-01 <span class="proj-feat">· FEATURED</span></span><span class="proj-status live">DEPLOYED</span><button type="button" class="proj-open" aria-haspopup="dialog">details <span aria-hidden="true">+</span></button></div>
         <h3 class="proj-title">Twilight Relay</h3>
         <div class="proj-meta mono">Hurlstone fundraiser · 16 Sep 2026</div>
         <p class="proj-desc">Live points leaderboard for the Twilight Relay &mdash; a five-hour Hurlstone fundraiser for the Legacy Foundation. Teams register themselves, organisers tap once per lap trackside, and the board keeps moving even when the wifi drops. Admin and scorer roles, an audit trail and per-team hubs.</p>
@@ -1227,7 +1275,10 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         <a class="mono proj-link" style="margin-top:10px" href="https://twilight.willim.tech/" target="_blank" rel="noopener">Launch site ↗</a>
       </div>
       <div class="proj-card live reveal d1" data-proj="2">
-        <div class="proj-head"><span>PRJ-02</span><span class="proj-status live">DEPLOYED</span></div>
+        <template class="proj-more">
+          <div class="pm-body"><div class="pm-col"><h4>The network</h4><p>Four departments (IT, Accounting, Sales and Administration) on a gigabit tree topology. Accounting and Sales get wireless access points for laptops, and the smoke detector and webcam in Administration go through a dedicated IoT server instead of plugging straight into a switch.</p><h4>Locked down</h4><ul><li>WPA2 on every wireless network, with guest SSIDs kept off the private network</li><li>Unused switch ports disabled</li><li>Sticky MAC port security that shuts the port on a violation</li><li>Access points capped to each department's device count</li></ul><p>One gap is documented rather than hidden: a new device on a port a legitimate device already used stays connected.</p><h4>Threats to mitigation</h4><p>Technical, human and organisational risks are scored on a 5×5 likelihood and impact matrix. Phishing, ransomware, weak passwords, a missing security policy and no endpoint protection came out highest, and the mitigation plan answers each one.</p><h4>From the logbook</h4><p>The IoT devices refused to join until they went through a gateway, AAA was dropped once the router turned out to have no CLI, and the whole network moved to 3650 switches along the way.</p></div><div class="pm-col pm-meta"><dl class="svc-record"><div><dt>Course</dt><dd>ENT-CMP · Y11 · T2</dd></div><div><dt>Tool</dt><dd class="hl">Cisco Packet Tracer</dd></div><div><dt>Departments</dt><dd>4</dd></div><div><dt>Risk matrix</dt><dd>5 × 5</dd></div><div><dt>Submitted</dt><dd class="hl">28 Apr 2025</dd></div></dl></div></div>
+        </template>
+        <div class="proj-head"><span>PRJ-02</span><span class="proj-status live">DEPLOYED</span><button type="button" class="proj-open" aria-haspopup="dialog">details <span aria-hidden="true">+</span></button></div>
         <h3 class="proj-title">Enterprise Network &amp; Threat Model</h3>
         <div class="proj-meta mono">ENT-CMP · Year 11 · 28 Apr 2025</div>
         <p class="proj-desc">A four-department LAN built and secured in Cisco Packet Tracer — WPA2, port security, MAC locking — paired with a full threat analysis, 5×5 risk matrix and mitigation plan covering technical, human and organisational risk.</p>
@@ -1241,7 +1292,10 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         <div class="proj-video"></div>
       </div>
       <div class="proj-card live reveal d2" data-proj="3">
-        <div class="proj-head"><span>PRJ-03</span><span class="proj-status live">DEPLOYED</span></div>
+        <template class="proj-more">
+          <div class="pm-body"><div class="pm-col"><h4>How it works</h4><p>Two micro:bits talk over radio. On the remote, button A sends ENTER and button B sends LEAVE. The garage unit opens the door with a servo, turns the neopixels blue, watches the ultrasonic sensor as the car rolls in, beeps when it is close enough, then closes the door.</p><h4>Manual mode</h4><p>Touching the logo pin hands control to a rotary sensor, which drives the door directly. An M on the LED matrix and green lights show the mode is on. It exists because the ultrasonic sensor sometimes misbehaved.</p><h4>Evaluation</h4><p>All 12 functional and non-functional criteria passed. The frame was cramped for the number of parts, and the ultrasonic sensor would sometimes buzz until the board was reset.</p></div><div class="pm-col pm-meta"><dl class="svc-record"><div><dt>Course</dt><dd>SFT-ENG · Y11 · T2</dd></div><div><dt>Hardware</dt><dd class="hl">2 × micro:bit</dd></div><div><dt>Link</dt><dd>Radio · group 2</dd></div><div><dt>Criteria</dt><dd>12 / 12 passed</dd></div><div><dt>Submitted</dt><dd class="hl">3 Jul 2025</dd></div></dl></div></div>
+        </template>
+        <div class="proj-head"><span>PRJ-03</span><span class="proj-status live">DEPLOYED</span><button type="button" class="proj-open" aria-haspopup="dialog">details <span aria-hidden="true">+</span></button></div>
         <h3 class="proj-title">Smart Garage</h3>
         <div class="proj-meta mono">SFT-ENG · Year 11 · 3 Jul 2025</div>
         <p class="proj-desc">Two micro:bits over radio: a remote sends enter/leave commands, the garage unit drives a servo door and neopixel lights, and an ultrasonic sensor beeps the car to a stop. Manual mode via a rotary-sensor knob as a fallback.</p>
@@ -1255,7 +1309,10 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         <div class="proj-video"></div>
       </div>
       <div class="proj-card live reveal" data-proj="4">
-        <div class="proj-head"><span>PRJ-04</span><span class="proj-status live">DEPLOYED</span></div>
+        <template class="proj-more">
+          <div class="pm-body"><div class="pm-col"><h4>The dataset</h4><p>A year of real transactions from an anonymised UK online store (Dec 2018 to Dec 2019), about 500,000 rows from Kaggle. The folio flags its limits: one pre-COVID year can't speak for today's shoppers, and anonymised customers rule out demographic analysis.</p><h4>The schema</h4><p>Five tables normalised to 3NF: Regions, Countries, Customers, Products, and Transactions as the bridge between customers and products. Tax and line totals are worked out in Power Query instead of being stored, so the schema stays in 3NF.</p><h4>The dashboard</h4><p>Excel sheets live-linked to Access feed one dashboard: revenue targets, regional comparisons, cumulative and daily sales, top and bottom products, and a what-if sheet for testing scenarios.</p></div><div class="pm-col pm-meta"><dl class="svc-record"><div><dt>Course</dt><dd>ENT-CMP · Y12 · T2</dd></div><div><dt>Rows</dt><dd class="hl">~500,000</dd></div><div><dt>Schema</dt><dd>5 tables · 3NF</dd></div><div><dt>Database</dt><dd>~300 MB → ~45 MB</dd></div><div><dt>Submitted</dt><dd class="hl">31 Mar 2026</dd></div></dl></div></div>
+        </template>
+        <div class="proj-head"><span>PRJ-04</span><span class="proj-status live">DEPLOYED</span><button type="button" class="proj-open" aria-haspopup="dialog">details <span aria-hidden="true">+</span></button></div>
         <h3 class="proj-title">E-Commerce Data Dashboard</h3>
         <div class="proj-meta mono">ENT-CMP · Year 12 · 31 Mar 2026</div>
         <p class="proj-desc">A ~500,000-row e-commerce dataset normalised to 3NF across a five-table Access schema, live-linked into an Excel dashboard — revenue targets, regional comparisons, top/bottom products and a what-if analysis tool.</p>
@@ -1269,7 +1326,10 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
         <div class="proj-video"></div>
       </div>
       <div class="proj-card live reveal d1" data-proj="5">
-        <div class="proj-head"><span>PRJ-05</span><span class="proj-status live">DEPLOYED</span></div>
+        <template class="proj-more">
+          <div class="pm-body"><div class="pm-col"><h4>What it does</h4><p>Register a local account, log in, and record driving sessions with a date, start and end time and a note. Sessions can be edited, deleted, searched, filtered and sorted, with a running total of hours. It installs to a home screen and keeps working offline.</p><h4>Security</h4><ul><li>Passwords hashed with SHA-256 before they touch local storage</li><li>Session notes cleaned with DOMPurify to stop stored XSS</li><li>A password policy enforced at sign-up</li><li>An OWASP ZAP scan, with the risks it found written up</li></ul><h4>Making it live</h4><p>The service worker caches the app shell. Its cache list and the manifest used root paths that broke under a subfolder, so they were switched to relative paths. That is the only change from the original submission.</p></div><div class="pm-col pm-meta"><dl class="svc-record"><div><dt>Course</dt><dd>SFT-ENG · Y12 · T2</dd></div><div><dt>Type</dt><dd class="hl">Offline PWA</dd></div><div><dt>Backend</dt><dd>None · on-device</dd></div><div><dt>Login</dt><dd>SHA-256 hashed</dd></div><div><dt>Submitted</dt><dd class="hl">1 Apr 2026</dd></div></dl></div></div>
+        </template>
+        <div class="proj-head"><span>PRJ-05</span><span class="proj-status live">DEPLOYED</span><button type="button" class="proj-open" aria-haspopup="dialog">details <span aria-hidden="true">+</span></button></div>
         <h3 class="proj-title">LearnerHours</h3>
         <div class="proj-meta mono">SFT-ENG · Year 12 · 1 Apr 2026</div>
         <p class="proj-desc">An installable, offline-capable PWA for logging L-plate driving hours — full session CRUD, SHA-256 hashed local login, DOMPurify XSS sanitisation, and a service worker caching the app shell for offline use. No backend — everything stays on-device.</p>
@@ -1390,7 +1450,7 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
       <li class="tl-item reveal">
         <span class="tl-year mono compact">24 Jul 26</span>
         <div class="tl-body">
-          <h3><a href="https://at3-eportfolio-8e30f9.gitlab.io" target="_blank" rel="noopener">Digital U</a><span class="tl-tag">SFT-ENG · Y12 T3 · CAPSTONE</span></h3>
+          <h3><a href="https://digitalu.willim.tech/" target="_blank" rel="noopener">Digital U</a><span class="tl-tag">SFT-ENG · Y12 T3 · CAPSTONE</span></h3>
           <p>Software Engineering major work: a digital business card on a Supabase backend — deployed live, not just documented.</p>
         </div>
       </li>
@@ -1475,6 +1535,19 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
 </section>
 
 <!-- ================= FOOTER ================= -->
+<dialog class="proj-dialog" id="projDialog" aria-labelledby="pdTitle">
+  <span class="corner tl"></span><span class="corner tr"></span>
+  <span class="corner bl"></span><span class="corner br"></span>
+  <div class="pd-top"><span class="pd-id mono"></span><button type="button" class="pd-close mono" aria-label="Close project details">esc ✕</button></div>
+  <h3 class="pd-title" id="pdTitle"></h3>
+  <div class="pd-meta mono"></div>
+  <p class="pd-desc"></p>
+  <div class="pd-more"></div>
+  <div class="pd-tags proj-tags mono"></div>
+  <div class="pd-links mw-links"></div>
+  <div class="proj-video pd-video"></div>
+</dialog>
+
 <footer id="contact">
   <div class="wrap">
     <span class="big-link">
@@ -1552,6 +1625,108 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     });
   });
 }
+
+/* ================= project detail dialog ================= */
+/* Each card carries a <template class="proj-more">; opening copies the card's
+   own head, copy, tags and links into one native <dialog> (focus trap + esc
+   for free) and grows it out of the card it came from. */
+(function projDialog() {
+  const dlg = document.getElementById('projDialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const q = sel => dlg.querySelector(sel);
+  let from = null;
+
+  function grow(card, reverse) {
+    if (reduceMotion || !card || !dlg.animate) return null;
+    const a = card.getBoundingClientRect(), b = dlg.getBoundingClientRect();
+    const t = 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' +
+      (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + (a.width / b.width) + ',' + (a.height / b.height) + ')';
+    const frames = [{ transform: t, opacity: .3 }, { transform: 'none', opacity: 1 }];
+    return dlg.animate(reverse ? frames.reverse() : frames, { duration: reverse ? 220 : 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+
+  function open(card) {
+    from = card;
+    const id = card.querySelector('.proj-head > span').textContent.split('·')[0].trim();
+    q('.pd-id').textContent = id;
+    const status = card.querySelector('.proj-status');
+    if (status) q('.pd-id').appendChild(status.cloneNode(true));
+    q('.pd-title').textContent = card.querySelector('.proj-title').textContent;
+    q('.pd-meta').textContent = card.querySelector('.proj-meta').textContent;
+    q('.pd-desc').textContent = card.querySelector('.proj-desc').textContent;
+    const more = q('.pd-more');
+    more.replaceChildren();
+    const tpl = card.querySelector('template.proj-more');
+    if (tpl) more.appendChild(tpl.content.cloneNode(true));
+    q('.pd-tags').replaceChildren(...[...card.querySelectorAll('.proj-tags span')].map(n => n.cloneNode(true)));
+    const links = q('.pd-links');
+    links.replaceChildren();
+    card.querySelectorAll('a.proj-link').forEach((a, i) => {
+      const l = document.createElement('a');
+      l.className = 'btn' + (i ? ' ghost' : '');
+      l.href = a.getAttribute('href'); l.target = '_blank'; l.rel = 'noopener';
+      l.textContent = a.textContent.trim();
+      links.appendChild(l);
+    });
+    const vid = q('.pd-video');
+    vid.replaceChildren(); vid.classList.remove('open'); delete vid.dataset.loaded;
+    const vbtn = card.querySelector('.proj-video-toggle');
+    if (vbtn) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn ghost'; b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = 'Watch demo <span class="chev">▾</span>';
+      b.addEventListener('click', () => {
+        const on = !vid.classList.contains('open');
+        vid.classList.toggle('open', on);
+        b.setAttribute('aria-expanded', String(on));
+        b.childNodes[0].textContent = on ? 'Hide demo ' : 'Watch demo ';
+        if (on && !vid.dataset.loaded) {
+          const e = document.createElement('div');
+          e.className = 'proj-video-embed';
+          e.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vbtn.dataset.video +
+            '" title="Project demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+          vid.appendChild(e); vid.dataset.loaded = '1';
+        }
+      });
+      links.appendChild(b);
+    }
+    document.documentElement.classList.add('pd-lock');
+    dlg.showModal();
+    dlg.scrollTop = 0;
+    q('.pd-close').focus();
+    grow(card, false);
+  }
+
+  function close() {
+    if (!dlg.open) return;
+    const done = () => {
+      dlg.close();
+      document.documentElement.classList.remove('pd-lock');
+      q('.pd-video').replaceChildren();
+      const btn = from && from.querySelector('.proj-open');
+      if (btn) btn.focus({ preventScroll: true });
+    };
+    const anim = grow(from, true);
+    if (anim) anim.onfinish = done; else done();
+  }
+
+  document.querySelectorAll('.proj-card').forEach(card => {
+    card.querySelector('.proj-open').addEventListener('click', e => { e.stopPropagation(); open(card); });
+    card.addEventListener('click', e => {
+      if (e.target.closest('a, button, .proj-video')) return;
+      if (window.getSelection().toString()) return;
+      open(card);
+    });
+  });
+  q('.pd-close').addEventListener('click', close);
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  /* a click on the backdrop lands on the dialog itself, outside its box */
+  dlg.addEventListener('click', e => {
+    if (e.target !== dlg) return;
+    const r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close();
+  });
+})();
 
 /* ================= nav dropdown ================= */
 (function navMenu() {
