@@ -632,23 +632,27 @@ section{padding:clamp(80px,10vw,150px) 0;position:relative}
   transition:color .2s,border-color .2s;
 }
 .proj-card:hover .proj-open,.proj-open:focus-visible{color:var(--phos);border-color:rgba(var(--phos-rgb),.45)}
+/* the dialog itself never scrolls, so its corner brackets and header stay put;
+   only .pd-scroll moves, and overscroll-behavior keeps the page behind still */
 .proj-dialog{
-  margin:auto;width:min(900px,94vw);max-height:88vh;overflow:auto;color:var(--kraft);
-  border:1px solid rgba(var(--phos-rgb),.35);padding:clamp(24px,4vw,46px);
+  margin:auto;width:min(900px,94vw);max-height:88vh;max-height:88dvh;overflow:hidden;color:var(--kraft);
+  border:1px solid rgba(var(--phos-rgb),.35);padding:0;
   background:linear-gradient(180deg,rgba(var(--phos-rgb),.05),rgba(var(--deep-rgb),.97) 30%),var(--bark);
-  box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(var(--phos-rgb),.08);overscroll-behavior:contain;
+  box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 60px rgba(var(--phos-rgb),.08);
 }
+.proj-dialog[open]{display:flex;flex-direction:column}
+.pd-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(24px,4vw,46px) clamp(24px,4vw,46px);scroll-behavior:auto}
 .proj-dialog::backdrop{background:rgba(var(--deep-rgb),.78);backdrop-filter:blur(4px)}
-.proj-dialog .corner{position:absolute;width:16px;height:16px;border:2px solid var(--phos)}
+.proj-dialog .corner{position:absolute;z-index:2;width:16px;height:16px;border:2px solid var(--phos);pointer-events:none}
 .proj-dialog .corner.tl{top:0;left:0;border-right:0;border-bottom:0}
 .proj-dialog .corner.tr{top:0;right:0;border-left:0;border-bottom:0}
 .proj-dialog .corner.bl{bottom:0;left:0;border-right:0;border-top:0}
 .proj-dialog .corner.br{bottom:0;right:0;border-left:0;border-top:0}
-.pd-top{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:11px;letter-spacing:.16em;color:var(--kraft-dim)}
+.pd-top{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:11px;letter-spacing:.16em;color:var(--kraft-dim);padding:clamp(18px,2.6vw,26px) clamp(24px,4vw,46px) 14px;border-bottom:1px dashed var(--line)}
 .pd-id .proj-status{margin-left:12px}
 .pd-close{background:none;border:1px solid var(--line);color:var(--kraft-dim);font-size:10.5px;letter-spacing:.14em;padding:5px 10px;cursor:pointer;transition:color .2s,border-color .2s}
 .pd-close:hover,.pd-close:focus-visible{color:var(--phos);border-color:var(--phos)}
-.pd-title{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.05;margin-top:18px}
+.pd-title{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.05;margin-top:22px}
 .pd-meta{font-size:11px;letter-spacing:.14em;color:var(--phos);text-transform:uppercase;margin-top:10px}
 .pd-desc{margin-top:16px;font-size:15.5px;color:var(--kraft-dim);line-height:1.65;max-width:72ch}
 .pm-body{display:grid;grid-template-columns:1.3fr .9fr;gap:clamp(26px,4vw,52px);margin-top:28px;align-items:start}
@@ -1538,13 +1542,15 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
   <span class="corner tl"></span><span class="corner tr"></span>
   <span class="corner bl"></span><span class="corner br"></span>
   <div class="pd-top"><span class="pd-id mono"></span><button type="button" class="pd-close mono" aria-label="Close project details">esc ✕</button></div>
-  <h3 class="pd-title" id="pdTitle"></h3>
-  <div class="pd-meta mono"></div>
-  <p class="pd-desc"></p>
-  <div class="pd-more"></div>
-  <div class="pd-tags proj-tags mono"></div>
-  <div class="pd-links mw-links"></div>
-  <div class="proj-video pd-video"></div>
+  <div class="pd-scroll">
+    <h3 class="pd-title" id="pdTitle"></h3>
+    <div class="pd-meta mono"></div>
+    <p class="pd-desc"></p>
+    <div class="pd-more"></div>
+    <div class="pd-tags proj-tags mono"></div>
+    <div class="pd-links mw-links"></div>
+    <div class="proj-video pd-video"></div>
+  </div>
 </dialog>
 
 <footer id="contact">
@@ -1691,7 +1697,7 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     }
     document.documentElement.classList.add('pd-lock');
     dlg.showModal();
-    dlg.scrollTop = 0;
+    q('.pd-scroll').scrollTop = 0;
     q('.pd-close').focus();
     grow(card, false);
   }
