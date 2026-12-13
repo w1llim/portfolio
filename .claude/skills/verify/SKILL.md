@@ -17,10 +17,8 @@ Static site, no build step. Clean (extensionless) URLs come from directory
 
 Internal links are relative (`ops/`, `../`, `../blog/`) so the site works both
 at a domain root and under a subpath. It is live at
-`https://portfolio.willim.tech/` (Vercel, custom subdomain) and possibly
-still at the legacy GitHub Pages project-site URL
-`https://w1llim.github.io/portfolio/`; `portfolio.willim.tech` is canonical,
-and that absolute prefix appears only in the canonical/OG/sitemap/robots URLs
+`https://portfolio.willim.tech/` (Vercel, custom subdomain; GitHub Pages is
+switched off), and that absolute prefix appears only in the canonical/OG/sitemap/robots URLs
 and in `404.html`'s uplink, never in a page-to-page link.
 
 ## Launch

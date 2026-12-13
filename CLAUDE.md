@@ -8,10 +8,9 @@ code in this repository.
 William Lam's personal portfolio site — a hand-written static site hosted on
 **Vercel**, live at **`https://portfolio.willim.tech/`** (custom subdomain,
 configured in the Vercel project's domain settings — there is no `CNAME`
-file; that was a GitHub Pages mechanism this repo no longer uses). It may
-still also resolve at the legacy project-site URL
-`https://w1llim.github.io/portfolio/` if GitHub Pages remains enabled on the
-repo, but `portfolio.willim.tech` is the canonical host. It is a Year 12 /
+file; that was a GitHub Pages mechanism this repo no longer uses). GitHub
+Pages is switched off, so `https://w1llim.github.io/portfolio/` no longer
+serves the site. It is a Year 12 /
 HSC 2026 portfolio: cadets, white crane kung fu, projects, and a
 cybersecurity-themed interactive "Ops Lab".
 
@@ -45,13 +44,10 @@ submitted schoolwork. Leave them alone unless the task is about them.
 
 **Clean URLs.** Extensionless paths come from directory `index.html` files.
 Internal links — page to page, and into `projects/` — are always relative
-(`ops/`, `../`, `../blog/`, `projects/…`), which is what lets the same files
-serve correctly at the `portfolio.willim.tech` root *and* under the
-`/portfolio/` subpath on `w1llim.github.io`, if that legacy host is still
-live. An absolute `https://portfolio.willim.tech/` URL appears **only** in
+(`ops/`, `../`, `../blog/`, `projects/…`), which keeps the files host-agnostic and
+lets them serve from any root or subpath, including Vercel preview URLs. An absolute `https://portfolio.willim.tech/` URL appears **only** in
 canonical/OG/JSON-LD/sitemap/robots tags and in `404.html`'s uplink (that one
-has to be absolute — a 404 can be served from either host at an unknown
-depth). Never hard-code a host, or the `/portfolio/` prefix, in a
+has to be absolute — a 404 can be served at an unknown depth). Never hard-code a host, or the `/portfolio/` prefix, in a
 link between pages. Adding a page means adding a directory with an
 `index.html`, plus a `sitemap.xml` entry.
 
