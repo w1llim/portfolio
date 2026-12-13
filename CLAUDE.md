@@ -28,7 +28,7 @@ dependency here.
 
 | URL       | File               | Contents                                       |
 | --------- | ------------------ | ---------------------------------------------- |
-| `/`       | `index.html`       | hero, mission, command, kung fu, major works, projects, timeline, toolkit, resume (empty slot for now), contact + docked terminal |
+| `/`       | `index.html`       | hero, mission, command, kung fu, major works, projects, timeline, toolkit, resume (on-page record + assets/william-qian-lam-resume.pdf, kept in sync; no phone, email, address or availability), contact + docked terminal |
 | `/ops/`   | `ops/index.html`   | Ops Lab — 5 stages of interactive security tools |
 | `/blog/`  | `blog/index.html`  | field notes (currently placeholder post cards)  |
 | —         | `404.html`         | 404 handler (served by Vercel's static routing), standalone styles |

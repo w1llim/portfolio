@@ -764,20 +764,27 @@ html.pd-lock{overflow:hidden}
 @media(max-width:760px){.tool-row{grid-template-columns:70px 1fr}.tool-row p{grid-column:2}}
 
 /* ---------- resume ---------- */
-/* empty slot for now: the record goes into .cv-body and the PDF into
-   assets/, then .cv-pending comes out and the download link goes live */
-.cv-panel{
-  border:1px solid var(--line);background:rgba(var(--deep-rgb),.45);
-  padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
-}
-.cv-pending .cv-line{font-family:var(--mono);font-size:13px;color:var(--phos);letter-spacing:.06em}
-.cv-pending .cv-line .caret{animation:cvBlink 1.1s steps(1) infinite}
-@keyframes cvBlink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.cv-pending .cv-line .caret{animation:none}}
-.cv-pending p{margin-top:12px;color:var(--kraft-dim);font-size:15px;max-width:56ch}
+/* on-page record mirrors assets/william-qian-lam-resume.pdf; update both
+   together. No phone number, email, home address or availability, here or in the PDF. */
+.cv-panel{border:1px solid var(--line);background:rgba(var(--deep-rgb),.45);padding:clamp(24px,4vw,44px)}
+.cv-top{display:grid;grid-template-columns:1fr auto;gap:24px 28px;align-items:start;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.cv-name{font-family:var(--disp);font-size:clamp(24px,3vw,32px);color:var(--kraft);letter-spacing:.02em;line-height:1.1}
+.cv-profile{margin-top:12px;color:var(--kraft-dim);font-size:15px;line-height:1.65;max-width:68ch}
+.cv-skills{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}
+.cv-skills li{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--kraft);border:1px solid var(--line);padding:5px 10px}
 .cv-actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
-@media(max-width:760px){.cv-panel{grid-template-columns:1fr}}
+.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px;margin-top:30px}
+.cv-block h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--phos);margin-bottom:14px}
+.cv-item{padding:12px 0 12px 16px;border-left:1px solid rgba(var(--phos-rgb),.25)}
+.cv-item + .cv-item{margin-top:4px}
+.cv-role{color:var(--kraft);font-weight:600;font-size:15px;line-height:1.4}
+.cv-meta{margin-top:3px;font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--kraft-dim)}
+.cv-item ul,.cv-list{margin-top:6px;padding-left:18px;color:var(--kraft-dim);font-size:14.5px;line-height:1.6}
+.cv-list{margin-top:0}
+.cv-list li + li{margin-top:6px}
+.cv-list b{color:var(--kraft);font-weight:600}
+@media(max-width:860px){.cv-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.cv-top{grid-template-columns:1fr}}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--moss);padding:clamp(80px,10vw,140px) 0 44px;position:relative;overflow:hidden}
@@ -1522,16 +1529,73 @@ footer .sub{margin-top:16px;color:var(--kraft-dim);font-size:16px;max-width:50ch
   <div class="wrap">
     <div class="sec-head reveal">
       <h2><span class="hash">#</span>Resume</h2>
-      <span class="count">Service record · Upload pending</span>
+      <span class="count">Service record · PDF · 1 page</span>
     </div>
-    <div class="cv-panel cv-pending reveal">
-      <div>
-        <div class="cv-line">&gt; cat resume.pdf — awaiting upload<span class="caret">_</span></div>
-        <p>A full resume is on its way. Until then, the sections above cover the work, and the channel below is the quickest way to ask for a copy.</p>
+    <div class="cv-panel reveal">
+      <div class="cv-top">
+        <div>
+          <div class="cv-name">William Qian Lam</div>
+          <p class="cv-profile">Reliable and hardworking Year 12 graduate with six years of cadet leadership, including command of a 120+ member company. Experienced in warehouse work, reception and refereeing, and comfortable working under pressure with the public. Keen to bring a positive attitude and strong work ethic to a customer-focused workplace.</p>
+          <ul class="cv-skills" aria-label="Key skills"><li>Customer service</li><li>Teamwork</li><li>Leadership</li><li>Communication</li><li>Time management</li><li>Digital skills</li><li>Reliability</li></ul>
+        </div>
+        <div class="cv-actions">
+          <a class="btn" href="assets/william-qian-lam-resume.pdf" download>Download PDF</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
       </div>
-      <div class="cv-actions">
-        <span class="btn" role="link" aria-disabled="true">PDF — coming soon</span>
-        <a class="btn ghost" href="#contact">Request a copy</a>
+      <div class="cv-grid">
+        <div class="cv-block">
+          <h3>Work experience</h3>
+          <div class="cv-item">
+            <div class="cv-role">Warehouse Assistant</div>
+            <div class="cv-meta">AMG Freight · Prestons, NSW · Nov 2026</div>
+            <ul><li>Broke down, scanned, moved and wrapped pallets to daily deadlines.</li></ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-role">Volunteer</div>
+            <div class="cv-meta">PCYC · Minto, NSW · 2025–present</div>
+            <ul><li>Weekly reception and equipment set-up.</li></ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-role">Football Referee (Level 4)</div>
+            <div class="cv-meta">MDFRA &amp; Football NSW · Sydney, NSW · 2022–2026</div>
+            <ul><li>Community games and NPL assistant referee roles; calm, fair calls under pressure.</li></ul>
+          </div>
+        </div>
+        <div class="cv-block">
+          <h3>Leadership &amp; community</h3>
+          <div class="cv-item">
+            <div class="cv-role">Company Commander (CUO)</div>
+            <div class="cv-meta">Hurlstone Ag High School Army Cadets · 2026</div>
+            <ul><li>Set the vision for and commanded a company of 120+ cadets.</li><li>Mentored and developed the next generation of cadet leaders over six years.</li></ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-role">Lion Dance Performer</div>
+            <div class="cv-meta">Pak Hok Pai Australia · Varroville, NSW · 2023–present</div>
+            <ul><li>Lion’s head at Chinese New Year events, working closely with a partner.</li></ul>
+          </div>
+          <div class="cv-item">
+            <div class="cv-role">Organiser</div>
+            <div class="cv-meta">Legacy Twilight Relay · 2026</div>
+            <ul><li>Organised cadets to help run the first Legacy Twilight Relay, a community walkathon.</li></ul>
+          </div>
+        </div>
+        <div class="cv-block">
+          <h3>Achievements &amp; education</h3>
+          <ul class="cv-list">
+            <li><b>Higher School Certificate</b>, Hurlstone Agricultural High School, 2026</li>
+            <li><b>Federal Parliamentarian’s Award</b>, 2026: from Mr David Moncrieff MP</li>
+            <li><b>Coy Commander Award</b>, 2026: commitment to Hurlstone Army Cadets</li>
+            <li><b>Academic Achievement Award</b>, 2026: Year 12 Enterprise Computing</li>
+          </ul>
+        </div>
+        <div class="cv-block">
+          <h3>Qualifications</h3>
+          <ul class="cv-list">
+            <li><b>Working With Children Check</b> (NSW)</li>
+            <li><b>Football NSW Level 4 Referee</b> course, 2022</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
