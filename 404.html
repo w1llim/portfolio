@@ -9,8 +9,14 @@
 </script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#211A10">
+<script>/* pick the theme before first paint so nothing flashes: a saved choice wins, then the OS setting, then dark */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#E5DCC7')}})();</script>
 <style>
-:root{--bark:#211A10;--kraft:#D3C4A2;--kraft-dim:#A99B7D;--phos:#8CF56B;--threat:#E8603F;--moss:#33512F}
+:root{--bark:#211A10;--kraft:#D3C4A2;--kraft-dim:#A99B7D;--phos:#8CF56B;--threat:#E8603F;--moss:#33512F;color-scheme:dark}
+/* light theme: the mission palette, chosen on the main site or by the OS */
+html[data-theme="light"]{--bark:#E5DCC7;--kraft:#241C12;--kraft-dim:#4A3F2C;--phos:#33512F;--threat:#8A2F1F;color-scheme:light}
+html[data-theme="light"] body::after{opacity:.35}
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   min-height:100svh;display:flex;align-items:center;justify-content:center;

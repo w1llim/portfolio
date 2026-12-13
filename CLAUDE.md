@@ -51,13 +51,25 @@ has to be absolute — a 404 can be served at an unknown depth). Never hard-code
 link between pages. Adding a page means adding a directory with an
 `index.html`, plus a `sitemap.xml` entry.
 
-**Theme.** The site is dark-only — the light mode, its header toggle and the
-terminal `theme` command were removed. Colours come from CSS custom properties
-on `:root` (`--bark`, `--kraft`, `--phos`, `--threat`, `--moss`, `--olive`, …).
-Several are also exposed as raw RGB channels (`--kraft-rgb`, `--phos-rgb`, …)
-so translucent layers can set their own alpha. **Never hard-code a hex colour
-in new markup** — use a variable. `<meta name="theme-color">` is a static
-`#211A10` on every page.
+**Theme.** Dark and light. Colours come from CSS custom properties on `:root`
+(`--bark`, `--kraft`, `--phos`, `--threat`, `--moss`, `--olive`, …), overridden
+under `html[data-theme="light"]` with the mission section's palette (kraft
+paper, ink `#241C12`, moss `#33512F` as the accent, stamp red `#8A2F1F`).
+Several are also exposed as raw RGB channels (`--kraft-rgb`, `--phos-rgb`,
+`--shadow-rgb`, …) so translucent layers can set their own alpha in both
+themes. **Never hard-code a hex colour in new markup** — use a variable, and
+check it in light mode. The mission band keeps its own fixed inks (`--paper`,
+`--ink`, `--ink-2`, `--field`, `--stamp`); canvases read theme colours from
+variables (`--slip-*`, `--rain*`) on the `themechange` event; ops status inks
+are `--flag`, `--amber`, `--gold`, `--lime`, `--orange`; `#netCanvas` stays dark.
+
+An inline `<head>` script on every page (404 included) sets `data-theme`
+before first paint: saved `localStorage.theme` wins, then
+`prefers-color-scheme`, then dark. The `Theme` module (`Theme.get()` /
+`Theme.set()`) right after `reduceMotion` keeps `#themeToggle`'s label,
+`<meta name="theme-color">` (`#211A10` / `#E5DCC7`) and storage in step,
+follows OS changes until the visitor picks, and syncs tabs. Every terminal has
+`theme <light|dark|toggle>`.
 
 **Terminal.** Both `index.html` and `ops/index.html` carry the same docked
 terminal (`#termShell` / `#terminal`), with command tables defined near the
@@ -150,8 +162,9 @@ gotchas (the floating hero terminal needs `{ force: true }` clicks, wait for
 programmatic scrolls, and Google Fonts failing behind the sandbox proxy is
 environmental, not a regression).
 
-After changing shared UI (nav, terminal), check **every** page — index, ops,
-blog (and its posts), 404 — since the code is duplicated per page.
+After changing shared UI (nav, terminal, theme), check **every** page — index,
+ops, blog (and its posts), 404 — in both themes, since the code is duplicated
+per page.
 
 ## Git
 

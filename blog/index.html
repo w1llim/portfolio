@@ -20,6 +20,8 @@
 <meta name="twitter:description" content="Notes on cyber security, software engineering, cadet leadership and the road to HSC 2026. Latest: graduating from high school and from cadets.">
 <meta name="twitter:image" content="https://portfolio.willim.tech/assets/og-image.png">
 <meta name="theme-color" content="#211A10">
+<script>/* pick the theme before first paint so nothing flashes: a saved choice wins, then the OS setting, then dark */
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#E5DCC7')}})();</script>
 <script>
   window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
 </script>
@@ -47,9 +49,37 @@
   --phos-rgb:140,245,107;
   --threat-rgb:232,96,63;
   --moss-rgb:51,81,47;
+  --shadow-rgb:0,0,0;    /* box-shadow tint */
   --mono:'JetBrains Mono',monospace;
   --body:'Archivo',sans-serif;
   --disp:'Chakra Petch',sans-serif;
+}
+/* ---------- light theme: the mission brief's palette (kraft paper, ink, moss, stamp red) ----------
+   Picked before first paint by the head script; toggled by #themeToggle or `theme` in the terminal. */
+html{color-scheme:dark}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bark:#E5DCC7;        /* kraft paper, lifted a shade so the mission band still reads */
+  --bark-2:#EDE6D5;      /* raised panels */
+  --moss:#33512F;
+  --olive:#6B7A45;
+  --kraft:#241C12;       /* the mission's ink */
+  --kraft-dim:#4A3F2C;
+  --phos:#33512F;        /* the mission's moss stands in for phosphor */
+  --threat:#8A2F1F;      /* the mission's stamp red */
+  --line:rgba(var(--kraft-rgb),.2);
+  --bark-rgb:229,220,199;
+  --deep-rgb:244,239,228; /* wells are lighter paper, like the mission's cards */
+  --kraft-rgb:36,28,18;
+  --phos-rgb:51,81,47;
+  --threat-rgb:138,47,31;
+  --shadow-rgb:120,100,64; /* warm, so shadows read as paper lifting rather than holes */
+}
+html[data-theme="light"] body::before{opacity:.12}
+html[data-theme="light"] body::after{background:radial-gradient(ellipse at 50% 40%,transparent 60%,rgba(var(--kraft-rgb),.1))}
+/* only while the visitor flips the switch: fade the swap instead of snapping */
+html.theme-swap,html.theme-swap *,html.theme-swap *::before,html.theme-swap *::after{
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease !important;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -106,6 +136,16 @@ header{
 }
 .nav-toggle span{width:16px;height:1.5px;background:var(--kraft);transition:transform .25s,opacity .2s}
 .nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.theme-toggle{
+  display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--line);
+  width:36px;height:36px;padding:0;color:var(--kraft-dim);cursor:pointer;flex-shrink:0;
+  transition:color .2s,border-color .2s;
+}
+.theme-toggle:hover{color:var(--phos);border-color:var(--phos)}
+.theme-toggle:focus-visible{outline:2px solid var(--phos);outline-offset:2px}
+.theme-toggle svg{width:16px;height:16px;display:block}
+.theme-toggle .i-moon,html[data-theme="light"] .theme-toggle .i-sun{display:none}
+html[data-theme="light"] .theme-toggle .i-moon{display:block}
 .nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
 .nav-toggle.open span:nth-child(2){opacity:0}
 .nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
@@ -195,7 +235,7 @@ section{padding-bottom:clamp(80px,10vw,150px);position:relative}
 .term.docked{
   position:fixed;right:18px;bottom:18px;z-index:1000;
   width:300px;max-width:calc(100vw - 36px);
-  box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(var(--phos-rgb),.08);
+  box-shadow:0 20px 50px rgba(var(--shadow-rgb),.6),0 0 0 1px rgba(var(--phos-rgb),.08);
 }
 .term.docked .term-body{min-height:0;max-height:38vh}
 .term.minimized .term-body,.term.minimized #termKb{display:none}
@@ -208,7 +248,7 @@ section{padding-bottom:clamp(80px,10vw,150px);position:relative}
   width:calc(100vw - 40px);max-width:1240px;
   height:100dvh;max-height:100dvh;
   display:flex;flex-direction:column;
-  box-shadow:0 0 0 100vmax rgba(6,4,1,.74),0 20px 50px rgba(0,0,0,.6);
+  box-shadow:0 0 0 100vmax rgba(6,4,1,.74),0 20px 50px rgba(var(--shadow-rgb),.6);
 }
 .term.fullscreen .term-body{flex:1 1 auto;min-height:0;max-height:none}
 .term.fullscreen .term-min{display:none}
@@ -271,6 +311,7 @@ footer{border-top:1px solid var(--moss);padding:38px 0 44px;margin-top:clamp(40p
     </nav>
     <div class="status mono"><span class="dot"></span>Log idle</div>
     <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
       <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
@@ -356,6 +397,52 @@ footer{border-top:1px solid var(--moss);padding:38px 0 44px;margin-top:clamp(40p
 <script>
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ================= theme (dark / light) ================= */
+/* The head script already set data-theme before paint; this keeps the
+   button label, theme-color and storage in step, follows the OS setting
+   until the visitor picks, and syncs other open tabs. */
+const Theme = (function () {
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const os = window.matchMedia('(prefers-color-scheme: light)');
+  const META = { dark: '#211A10', light: '#E5DCC7' };
+  let swapTimer;
+  function get() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+  function saved() {
+    try { const t = localStorage.getItem('theme'); return t === 'light' || t === 'dark' ? t : null; }
+    catch (e) { return null; }
+  }
+  function apply(t, animate) {
+    if (animate && !reduceMotion) {
+      root.classList.add('theme-swap');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => root.classList.remove('theme-swap'), 400);
+    }
+    root.setAttribute('data-theme', t);
+    if (meta) meta.setAttribute('content', META[t]);
+    if (btn) {
+      const label = t === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+    document.dispatchEvent(new CustomEvent('themechange', { detail: t }));
+  }
+  function set(t) {
+    apply(t, true);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  apply(get());
+  if (btn) btn.addEventListener('click', () => set(get() === 'light' ? 'dark' : 'light'));
+  const follow = e => { if (!saved()) apply(e.matches ? 'light' : 'dark', true); };
+  if (os.addEventListener) os.addEventListener('change', follow);
+  else if (os.addListener) os.addListener(follow);
+  window.addEventListener('storage', e => {
+    if (e.key === 'theme' && (e.newValue === 'light' || e.newValue === 'dark')) apply(e.newValue, true);
+  });
+  return { get, set };
+})();
+
 /* ================= nav dropdown ================= */
 (function navMenu() {
   const toggle = document.getElementById('navToggle');
@@ -419,6 +506,7 @@ const SHELL = {
     '  whoami   mission     cadets   kungfu   fastfetch',
     '  projects majorworks  contact  ls       clear',
     '  fullscreen / windowed — resize the terminal (or use the ⛶ button; esc exits)',
+    '  theme <light|dark|toggle> — switch the colour scheme (or use the ☀ / ☾ button)',
     '  cd <dir> — jump to a section, e.g. cd mission. ls to list.',
     '  cd ops-lab/<stage> — jump to a lab stage. cd ~ or cd .. for home.',
   ],
@@ -548,6 +636,17 @@ function runCommand(raw) {
   else if (cmd === 'windowed' || cmd === 'exitfullscreen' || cmd === 'restore' || cmd === 'unmaximize') {
     if (termShellEl.classList.contains('fullscreen')) { setFullscreen(false); shellPrint('terminal -> windowed', 'dim'); }
     else { shellPrint('already windowed — type `fullscreen` to expand', 'dim'); }
+  }
+  else if (cmd === 'theme' || cmd.startsWith('theme ') || cmd === 'light' || cmd === 'dark') {
+    const arg = cmd === 'light' || cmd === 'dark' ? cmd : cmd.slice(5).trim();
+    const now = Theme.get();
+    if (!arg) { shellPrint('theme: ' + now, 'dim'); shellPrint('usage: theme <light|dark|toggle>', 'dim'); }
+    else if (arg === 'toggle') { Theme.set(now === 'light' ? 'dark' : 'light'); shellPrint('theme -> ' + Theme.get(), 'ok'); }
+    else if (arg === 'light' || arg === 'dark') {
+      if (arg === now) shellPrint('already in ' + arg + ' mode', 'dim');
+      else { Theme.set(arg); shellPrint('theme -> ' + arg + (arg === 'light' ? ' // kraft paper, field ink' : ' // back to the phosphor'), 'ok'); }
+    }
+    else { shellPrint('theme: unknown mode `' + arg + '`', 'dim'); shellPrint('usage: theme <light|dark|toggle>', 'dim'); }
   }
   else if (cmd === 'cd' || cmd.startsWith('cd ')) {
     const target = cmd.slice(2).trim().replace(/^~?\/+/, '').replace(/\/+$/, '');

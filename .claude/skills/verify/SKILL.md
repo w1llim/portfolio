@@ -50,5 +50,6 @@ Gotchas learned the hard way:
 
 ## Theme
 
-Dark only. There is no light mode, no `#themeToggle` and no terminal `theme`
-command; a stale `localStorage.theme` from the old toggle is ignored.
+Dark and light. Check both: set `localStorage.theme` to `light` or `dark`
+before load (or emulate `prefers-color-scheme`), or click `#themeToggle`.
+The packet monitor (`#netCanvas` on ops) stays dark in light mode on purpose.
